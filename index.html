@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
@@ -62,7 +62,7 @@ html,body{
 .mood-badge{background:rgba(211,178,89,.12);border:1px solid rgba(211,178,89,.3);border-radius:999px;padding:4px 10px;font-size:.75rem;color:var(--mood-color);font-weight:700;white-space:nowrap;cursor:pointer;flex-shrink:0;user-select:none}
 
 /* ── ボトムナビ ── */
-.bottom{background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;padding:6px 2px 8px}
+.bottom{background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;padding:6px 2px max(8px,calc(env(safe-area-inset-bottom) - 12px))} /* 下に黒い線のある端末だけ、線を避けて余白を足す */
 .nav{text-align:center;color:var(--muted);font-size:.65rem;padding:6px 2px 8px;cursor:pointer;position:relative}
 .nav.active{color:var(--accent-deep);font-weight:700}
 .nav.active::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:18px;height:2px;background:var(--accent);border-radius:2px}
