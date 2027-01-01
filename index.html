@@ -639,7 +639,7 @@ html.unregistered #deviceGate{display:flex}
       </div>
       <div style="display:flex;gap:12px;font-size:.65rem;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums">
         <span><span id="moonIcon" style="font-size:.75rem"></span> <span id="moonLabel"></span></span>
-        <span><span id="seasonIcon" style="font-size:.75rem">☀️</span> <span id="seasonLabel">夏至点まで </span><strong id="countdown" style="color:var(--accent-deep)">57日 14:22:08</strong></span>
+        <span id="seasonRow"><span id="seasonIcon" style="font-size:.75rem"></span> <span id="seasonLabel"></span><strong id="countdown" style="color:var(--accent-deep)"></strong></span>
       </div>
       <hr style="border:none;border-top:1px solid rgba(211,178,89,.25);margin:16px 0">
       <div class="ch-ul" style="--ul-color:var(--c-fortune)">
@@ -971,21 +971,16 @@ var MOON_DATA=[
   {type:'new',date:'2027-12-28',label:'新月'},
 ];
 function updateMoonDisplay(){
-  var now=new Date();
-  var next=MOON_DATA.find(function(m){return new Date(m.date)>now});
-  if(!next)return;
-  var nextDate=new Date(next.date);
-  var isToday=nextDate.toDateString()===now.toDateString();
+  // 日付どうしで数える（端末の0時を基準。時刻で残り日数がずれないようにする）
+  var today=new Date();today.setHours(0,0,0,0);
+  function toDay(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2]);}
   var moonEl=document.getElementById('moonIcon');
   var moonLabel=document.getElementById('moonLabel');
-  var diff=Math.floor((nextDate-now)/(1000*60*60*24));
-  var icon=next.type==='full'?'🌕':'🌑';
-  if(moonEl)moonEl.textContent=icon;
-  if(isToday){
-    if(moonLabel)moonLabel.textContent='今日は'+next.label;
-  } else {
-    if(moonLabel)moonLabel.textContent=next.label+'まで '+diff+'日';
-  }
+  var next=MOON_DATA.find(function(m){return toDay(m.date)>=today});
+  if(!next){if(moonEl)moonEl.textContent='';if(moonLabel)moonLabel.textContent='';return;}
+  var diff=Math.round((toDay(next.date)-today)/86400000);
+  if(moonEl)moonEl.textContent=next.type==='full'?'🌕':'🌑';
+  if(moonLabel)moonLabel.textContent=diff===0?'今日は'+next.label:next.label+'まで '+diff+'日';
 }
 updateMoonDisplay();
 
@@ -1541,9 +1536,13 @@ function saveMood(){
 applyMoodBadge(moodVal);
 
 /* ══ カウントダウン ══ */
-var SEASONS=[[2026,6,21,6,24],[2026,9,23,1,5],[2026,12,22,0,3],[2027,3,20,22,24]];
-var SNAMES=['夏至点','秋分点','冬至点','春分点'];
-var SICONS=['☀️','🍂','❄️','🌸'];
+/* 国立天文台 令和9年暦要項（日本時間）：年,月,日,時,分,名前,絵 */
+var SEASONS=[
+  [2027,3,21,5,25,'春分点','🌸'],
+  [2027,6,21,23,11,'夏至点','☀️'],
+  [2027,9,23,15,2,'秋分点','🍂'],
+  [2027,12,22,11,42,'冬至点','❄️']
+];
 function updateCountdown(){
   var now=new Date();
   for(var i=0;i<SEASONS.length;i++){
@@ -1554,9 +1553,9 @@ function updateCountdown(){
       var mi=Math.floor((diff%3600)/60);var ss=diff%60;
       var timeStr=days+'日 '+String(hh).padStart(2,'0')+':'+String(mi).padStart(2,'0')+':'+String(ss).padStart(2,'0');
       var labelEl=document.getElementById('seasonLabel');
-      if(labelEl)labelEl.textContent=SNAMES[i]+'まで ';
+      if(labelEl)labelEl.textContent=s[5]+'まで ';
       var iconEl=document.getElementById('seasonIcon');
-      if(iconEl)iconEl.textContent=SICONS[i];
+      if(iconEl)iconEl.textContent=s[6];
       var cdEl=document.getElementById('countdown');
       if(cdEl)cdEl.textContent=timeStr;
       var cd2=document.getElementById('seasonCountdown');
@@ -1564,6 +1563,9 @@ function updateCountdown(){
       return;
     }
   }
+  // 次の値が無いときは行ごと隠す（古い値を見せない）
+  var row=document.getElementById('seasonRow');
+  if(row)row.style.display='none';
 }
 updateCountdown();setInterval(updateCountdown,1000);
 
