@@ -1567,7 +1567,8 @@ function updateCountdown(){
   var row=document.getElementById('seasonRow');
   if(row)row.style.display='none';
 }
-updateCountdown();setInterval(updateCountdown,1000);
+// 開いたまま日をまたいでも月の行が古くならないよう、季節の行と一緒に毎秒描き直す
+updateCountdown();setInterval(function(){updateCountdown();updateMoonDisplay();},1000);
 
 /* ══ Topの日付ナビ ══ */
 var topDate=new Date();
