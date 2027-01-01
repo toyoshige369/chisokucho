@@ -2666,6 +2666,7 @@ function memoSaveDiaryPrompt(){
   var el=document.getElementById('diaryPromptInput');if(!el)return;
   var j=JOURNAL.find(function(x){return x.diary_date===memoDiaryDate;});
   if(j){j.a=el.value;}else{JOURNAL.push({diary_date:memoDiaryDate,q:getTodayPrompt(),a:el.value});}
+  el.defaultValue=el.value;
   var g3=GOOD3[memoDiaryDate]||['','',''];
   gasCall('saveDiary',{date:memoDiaryDate,prompt:getTodayPrompt(),answer:el.value,good1:g3[0],good2:g3[1],good3:g3[2]},function(res){
     if(res&&res.ok)console.log('日記を保存しました');
@@ -2674,7 +2675,7 @@ function memoSaveDiaryPrompt(){
 }
 function memoSaveDiaryGood3(){
   if(!GOOD3[memoDiaryDate])GOOD3[memoDiaryDate]=['','',''];
-  for(var i=0;i<3;i++){var el=document.getElementById('good3inp-'+i);if(el)GOOD3[memoDiaryDate][i]=el.value;}
+  for(var i=0;i<3;i++){var el=document.getElementById('good3inp-'+i);if(el){GOOD3[memoDiaryDate][i]=el.value;el.defaultValue=el.value;}}
   var g3=GOOD3[memoDiaryDate];
   var j=JOURNAL.find(function(x){return x.diary_date===memoDiaryDate;})||{q:getTodayPrompt(),a:''};
   gasCall('saveDiary',{date:memoDiaryDate,prompt:j.q||getTodayPrompt(),answer:j.a||'',good1:g3[0],good2:g3[1],good3:g3[2]},function(res){
@@ -3354,6 +3355,20 @@ function bootApp(){
 window.addEventListener('load',function(){
   if(!localStorage.getItem('chisokucho_device_key'))return;
   bootApp();
+});
+
+/* ══ 日が変わった後に戻ったら開き直す（TODAY_STR は開いた時の日付のままなので） ══ */
+function hasUnsavedInput(){
+  // 入力の窓などが出ている間と、日記に未保存の文字がある間は開き直さない
+  var popup=[].some.call(document.querySelectorAll('[class$="-overlay"],[class*="-overlay "]'),function(el){return getComputedStyle(el).display!=='none';});
+  if(popup)return true;
+  return [].some.call(document.querySelectorAll('.diary-textarea,.good3-inp'),function(el){return el.value!==el.defaultValue;});
+}
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState!=='visible')return;
+  if(schFmtDate(new Date())===TODAY_STR)return;
+  if(!navigator.onLine||hasUnsavedInput())return;
+  location.reload();
 });
 
 
