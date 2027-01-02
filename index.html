@@ -3362,6 +3362,8 @@ function hasUnsavedInput(){
   // 入力の窓などが出ている間と、日記に未保存の文字がある間は開き直さない
   var popup=[].some.call(document.querySelectorAll('[class$="-overlay"],[class*="-overlay "]'),function(el){return getComputedStyle(el).display!=='none';});
   if(popup)return true;
+  // 端末の登録画面（合言葉・端末名の欄）も、開き直すと書きかけが消える
+  if(document.documentElement.classList.contains('unregistered'))return true;
   return [].some.call(document.querySelectorAll('.diary-textarea,.good3-inp'),function(el){return el.value!==el.defaultValue;});
 }
 document.addEventListener('visibilitychange',function(){
