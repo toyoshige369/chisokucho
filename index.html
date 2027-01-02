@@ -149,7 +149,15 @@ html,body{
 .mood-btn{border:none;border-radius:999px;padding:5px 12px;font-size:.72rem;font-family:inherit;cursor:pointer}
 .mood-btn.ok{background:var(--accent-fill);color:#fff;font-weight:700}
 .mood-btn.cancel{background:#f5f5f5;color:var(--muted);border:1px solid var(--line)}
-.hero{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px 11px 9px;box-shadow:var(--sh)}
+.hero{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 13px 14px;box-shadow:var(--sh)}
+.ko-row{margin-top:6px;font-size:.72rem;color:var(--muted)}
+.ko-row b{color:var(--ink);margin-right:6px}
+.top-word{font-size:.95rem;line-height:2;color:#3d342a;text-align:center;padding:2px 0}
+.top-word span{display:block}
+.flip-sheet{position:absolute;top:0;left:0;right:0;bottom:0;z-index:5;border-radius:18px;border:1px solid var(--line);background:#fffaf0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:top center;cursor:pointer;animation:peel 2s ease-in forwards}
+.flip-sheet b{font-size:3.4rem;line-height:1.1;color:var(--ink)}
+.flip-sheet span{font-size:.8rem;color:var(--muted)}
+@keyframes peel{0%,55%{transform:none;opacity:1}100%{transform:perspective(600px) rotateX(-95deg);opacity:0}}
 .date-main{font-size:1.9rem;font-weight:700;line-height:1;letter-spacing:-.01em;color:var(--ink)}
 .date-main .sep{font-size:1.3rem;color:var(--muted);margin:0 1px;font-weight:400}
 .date-main .day{font-size:.9rem;color:var(--muted);font-weight:400;margin-left:3px}
@@ -158,11 +166,6 @@ html,body{
 .chip.season{background:rgba(70,130,80,.08);border:1px solid rgba(70,130,80,.2);color:#3a6b3a;font-weight:700}
 .chip.em{background:rgba(211,178,89,.12);border:1px solid rgba(211,178,89,.25);color:var(--accent-deep)}
 .chip.plain{background:#f5f5f5;border:1px solid rgba(0,0,0,.08);color:var(--muted)}
-.fortune-theme{font-size:.96rem;color:#5a4a39;line-height:1.2}
-.fortune-body{font-size:.84rem;line-height:1.52;color:#5c4d3b}
-.fortune-footer{display:flex;justify-content:space-between;align-items:center}
-.fortune-basis{font-size:.68rem;color:#7a6654}
-.fortune-link{font-size:.68rem;color:var(--accent-deep);font-weight:700;text-decoration:none}
 .card.top-love{}
 .s-item{display:flex;align-items:stretch;gap:6px;padding:5px 0}
 .s-item+.s-item{border-top:1px solid var(--line)}
@@ -452,21 +455,6 @@ html,body{
 .toast.show{opacity:1;pointer-events:auto}
 
 /* ── オラクルカードモーダル ── */
-.oracle-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(20,10,40,.75);z-index:500;align-items:center;justify-content:center;border-radius:26px}
-.oracle-overlay.open{display:flex}
-.oracle-modal{display:flex;flex-direction:column;align-items:center;gap:20px;padding:32px 20px;width:100%;max-width:340px}
-.oracle-title{font-size:.78rem;color:rgba(255,255,255,.6);letter-spacing:.08em;font-family:"BIZ UDPGothic",sans-serif}
-.oracle-card-wrap{perspective:800px;width:200px;height:300px;cursor:pointer}
-.oracle-card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,0,.2,1)}
-.oracle-card-inner.flipped{transform:rotateY(180deg)}
-.oracle-card-face{position:absolute;top:0;left:0;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center}
-.oracle-card-back{background:linear-gradient(135deg,#2a1a4a,#1a0a30);border:1px solid rgba(128,80,192,.4)}
-.oracle-card-back-pattern{font-size:2.5rem;opacity:.3}
-.oracle-card-front{background:linear-gradient(160deg,#f8f4ee,#ede6d8);border:1px solid rgba(211,178,89,.4);transform:rotateY(180deg);flex-direction:column;gap:16px;padding:24px}
-.oracle-card-word{font-size:1.05rem;font-weight:700;color:#484440;line-height:1.6;text-align:center;font-family:"BIZ UDPGothic",sans-serif}
-.oracle-card-sub{font-size:.72rem;color:#7a6654;text-align:center;line-height:1.5}
-.oracle-hint{font-size:.68rem;color:rgba(255,255,255,.4);text-align:center}
-.oracle-close{font-size:.72rem;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 20px;cursor:pointer;background:none;font-family:inherit}
 
 html.unregistered body>*:not(#deviceGate){display:none}
 #deviceGate{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:var(--bg);border-radius:26px;flex-direction:column;align-items:center;justify-content:center}
@@ -518,24 +506,6 @@ html.unregistered #deviceGate{display:flex}
 </div>
 
 <!-- ══ オラクルカードモーダル ══ -->
-<div class="oracle-overlay" id="oracleOverlay" onclick="oracleCloseIfBg(event)">
-  <div class="oracle-modal">
-    <div class="oracle-title">今日の一枚</div>
-    <div class="oracle-card-wrap" id="oracleCardWrap" onclick="flipOracleCard()">
-      <div class="oracle-card-inner" id="oracleCardInner">
-        <div class="oracle-card-face oracle-card-back">
-          <div class="oracle-card-back-pattern">✦</div>
-        </div>
-        <div class="oracle-card-face oracle-card-front">
-          <div class="oracle-card-word" id="oracleWord"></div>
-          <div class="oracle-card-sub" id="oracleSub"></div>
-        </div>
-      </div>
-    </div>
-    <div class="oracle-hint" id="oracleHint">カードをタップしてめくる</div>
-    <button class="oracle-close" onclick="closeOracleModal()">閉じる</button>
-  </div>
-</div>
 
 <!-- ══ 花火キャンバス ══ -->
 <canvas id="fireworksCanvas"></canvas>
@@ -621,7 +591,7 @@ html.unregistered #deviceGate{display:flex}
       <div class="night-msg-text">今日もお疲れさまでした。<br>ゆっくり休んでください。</div>
     </div>
 
-    <div class="hero" id="heroBlock" style="border-radius:0 18px 18px 0">
+    <div class="hero" id="heroBlock">
       <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px">
         <div>
           <div style="display:flex;align-items:center;gap:6px">
@@ -642,12 +612,11 @@ html.unregistered #deviceGate{display:flex}
         <span><span id="moonIcon" style="font-size:.75rem"></span> <span id="moonLabel"></span></span>
         <span id="seasonRow"><span id="seasonIcon" style="font-size:.75rem"></span> <span id="seasonLabel"></span><strong id="countdown" style="color:var(--accent-deep)"></strong></span>
       </div>
-      <hr style="border:none;border-top:1px solid rgba(211,178,89,.25);margin:16px 0">
-      <div class="ch-ul" style="--ul-color:var(--c-fortune)">
-        <div class="fortune-theme serif">今日は「整える日」</div>
-        <span class="ch-more" onclick="openOracleModal()" style="display:inline-flex;align-items:center;gap:3px;background:rgba(128,80,192,.1);border:1px solid rgba(128,80,192,.3);color:#8050c0;border-radius:999px;padding:2px 9px;font-size:.68rem;font-weight:700;cursor:pointer">✦ 占う</span>
+      <div class="ko-row"><span id="koIcon"></span> <b id="koName"></b><span id="koText"></span></div>
+      <div id="topWordBox">
+        <hr style="border:none;border-top:1px solid rgba(211,178,89,.25);margin:10px 0">
+        <div class="top-word serif"><span id="topWord1"></span><span id="topWord2"></span></div>
       </div>
-      <div class="fortune-body" style="margin-top:4px">静かに整えるほど流れがよくなる日。タスクは2つに絞り、1つを小さく始めると進めやすい。</div>
     </div>
     <div class="card schedule"></div>
     <div class="card task">
@@ -1382,57 +1351,507 @@ function checkSolstice(){
 function openSolstice(){document.getElementById('solsticeOverlay').classList.add('show')}
 function closeSolstice(){document.getElementById('solsticeOverlay').classList.remove('show')}
 
-// ── Oracle card ──
-const ORACLE_CARDS = [
-  {word:"今日は、ただそこにいるだけでいい。", sub:"存在することが、すでに十分です。"},
-  {word:"手放すことで、入ってくるものがある。", sub:"今日、何かを手放してみませんか。"},
-  {word:"小さな気づきが、日々を変えていく。", sub:"見過ごしていたものに、目を向ける日。"},
-  {word:"急がなくていい。今日は今日のペースで。", sub:"焦りを感じたら、一度だけ深呼吸を。"},
-  {word:"比べなくていい。あなたはあなたのままで。", sub:"誰かと違っていることは、豊かさです。"},
-  {word:"休むことも、前に進むことです。", sub:"今日の疲れを、ねぎらってあげてください。"},
-  {word:"答えはすでに、あなたの中にある。", sub:"静かに内側に問いかけてみましょう。"},
-  {word:"今日という日は、一度しかありません。", sub:"小さなことを、丁寧に過ごしましょう。"},
-  {word:"整えることが、流れを生む。", sub:"まず一つ、身の回りを整えてみては。"},
-  {word:"感謝は、心の余白を広げてくれる。", sub:"今日、誰かに感謝を伝えてみましょう。"},
-  {word:"変わらなくていい日もある。", sub:"今日は、このままでいることを許しましょう。"},
-  {word:"小さな一歩が、やがて大きな道になる。", sub:"今日できる、最小の一歩を踏み出しましょう。"},
+// ── 今日の言葉・七十二候・日めくり ──
+// 言葉の正本は記録の Chisokucho_kotoba.md。日付で決まるので、どの端末でも同じ日は同じ言葉。369日は繰り返さない。
+var TOP_WORDS=[
+"お釣りを数えない帰り道／数えない日の、空の広さ",
+"先に靴をそろえた人がいる／玄関は、黙って知っている",
+"糸の絡みは引かずにおく／ゆるめた所から、ほどける",
+"鏡の中の増えた皺／笑った日の、領収書",
+"芝居の幕の下りたあと／王も乞食も、同じ帰り道",
+"咲き終えた鉢の土にも／次の季節は、眠っている",
+"寝顔の前の声は、ひそめる／やさしさは、音を小さくする",
+"雨音の一定の拍子／胸の早鐘が、ついていく",
+"今日の空気を今日吸える／礼の言いようのない、大盤ぶるまい",
+"山彦の返す自分の声／空の谷が、貸してくれる",
+"買わずに戻した棚のまえ／手のひらが、すこし広くなる",
+"分かりあえぬまま夕餉／分かりあえぬまま、うまい",
+"蓮の葉を転がる水玉／染まらぬ丸さの、涼しさ",
+"見知らぬ人の打ち水／涼しさの、置き土産",
+"結び目を解いた風呂敷／包む形は、中身しだい",
+"早く寝る夜のぜいたく／明日の自分へ、いちばんの土産",
+"喜ぶ顔を先に思って／包み紙の、折り目を正す",
+"よく晴れた何でもない水曜／平和は、たぶんこの顔",
+"薬の袋の丁寧な字／窓口の人の、短い心配り",
+"大晦日と元日の境の闇／同じ闇に、違う名がつく",
+"名前を知らない鳥が来る／知らなくても、朝は豊か",
+"苦い茶を笑って飲む／淹れた手を、思うから",
+"雨上がりの蝸牛の角／ゆっくりは、安全の速さ",
+"心臓は休みを取らず／礼を言う前に、次の一打",
+"砂の城を波が均す／子は笑って、また積む",
+"磨いた蛇口に、顔がうつる／まあるく歪んで、笑って見える",
+"弱音を聞いて忘れたふり／忘れぬままの、やさしい嘘",
+"根雪の下の、土のぬくみ／見えぬ所で、守られている",
+"蛇口をひねれば水が出る／遠い山の雨が、朝の手に",
+"月は日ごとに姿を変え／欠けた分を、誰にも詫びぬ",
+"ひとつ残った蜜柑の皮に／指先の匂いが、ながく続く",
+"火の番を交代する夜／眠れる人の、信じる背中",
+"灯台は嵐の夜も同じ間隔／変わらぬものの、頼もしさ",
+"熱が下がった朝の粥／米の甘さが、戻ってくる",
+"手紙を焼く煙の白／言葉は、雲の仲間入り",
+"雨宿りの軒を借りる／返さなくていい親切",
+"知らぬ子に手を振り返す／町が一瞬、家族になる",
+"明日の分の不安は／明日の体に、預けておく",
+"習った歌がふと出る夕／先生の声が、混じっている",
+"風の名前は方角で変わり／吹く中身は、ただの空気",
+"読みかけの頁に挟んだ紙／急がない物語が、待っていてくれる",
+"反対の声も記す帳面／消さぬ一行が、和を守る",
+"洗濯物が風を孕んで、ふくらむ／何ごともない空の、大きさ",
+"湯呑みの渋の茶色／毎日の安らぎの、地層",
+"砂時計を伏せて返せば／終わった砂が、始まりの砂",
+"誰にも見せない花を活ける／花は、見せるために咲かない",
+"ぶっきらぼうな「食べな」／世界でいちばん短い、詩",
+"砂時計の落ちきったあと／静けさが、次の主",
+"冬の日向の塀ぎわ／ただで貰える、いちばんの毛布",
+"蜻蛉の羽の向こう側／透けて見える、秋のすべて",
+"朝の湯が、こまかな音で沸いてくる／待つほどもなく、台所があたたまる",
+"頼るという声の小ささ／受ける手は、待っていた",
+"引き潮の舟は傾いて休む／水の戻る時を、疑わない",
+"井戸の滑車の磨り減り／何代の水を、汲み上げた",
+"名曲の終わりの静寂／音が消えて、曲が満ちる",
+"傘を一本、大事にたたむ／しずくの数だけ、守られてきた",
+"勝ち負けのない将棋の駒／崩して遊ぶ、父と子",
+"泣いたあとの、まぶたの重さ／体が勝手に、休ませてくれる",
+"書けた自分の名の形／教えてくれた人の指",
+"白紙の帳面の一頁目／何にでもなる、静かな白",
+"満員の帰りに、空く一席／小さな幸いは、座れる形",
+"叱った声の帰り道／胸のほうが、先にうなだれる",
+"大雪の朝の臨時の休み／世の中が止まる、白い猶予",
+"泣かせてくれた歌がある／歌った人の知らぬ夜に",
+"手を合わせた間の暗がり／何もないから、祈りが入る",
+"町の灯りを坂から見る／どの窓にも、ひとつぶんの夜",
+"お先にどうぞの小声が／列の空気を、ほどいていく",
+"沼の面に輪がひろがり／やがて、元の鏡",
+"傘立ての古い一本／忘れても、怒らず待っていた",
+"名札を外した帰り道／ただの人の、軽い足どり",
+"長湯のあとの指のしわ／何もしなかった時間の、しるし",
+"借りた鋏を研いで返す／切れ味に、心がうつる",
+"心の波が高い日は／岸になって、眺める",
+"靴ひもを結んでくれた手／結び方は、今もそのまま",
+"雲は形を持たずに進む／だから、どの形にもなれる",
+"柚子をひとつ湯に放つ／ひとつで、湯ぜんぶが冬至",
+"謝る声が震えていた／それを聞けた耳の、ぬくもり",
+"胸さわぎを抱えた散歩／家並みは、いつもの順番",
+"畑の土の爪の黒さ／いのちに触れた、指のしるし",
+"冬木立の透けた向こう／葉の頃は、見えなかった山",
+"軒先の大根が、しなびる／しぼむことで、甘くなるもの",
+"同じ鍋をつつく湯気の向こう／違う顔が、同じように笑む",
+"大河の濁りも三日で澄む／沈むものは、沈むにまかせる",
+"欠かさず来る朝の光／請求書は、一度も来ない",
+"潮の満ち引きの浜の字／書いては消える、誰のでもなく",
+"何度も読んだ葉書の角／丸くなるほど、近くなる",
+"泣く人のそばの静けさ／慰めより深い、ただ居ること",
+"山は今日も同じ稜線／揺れる目の、置き場所",
+"葬の日の握り飯の塩／悲しむ体を、生かした白",
+"紫陽花の色の七変化／どの日の色も、本当の色",
+"切れた電球をかえる夜／灯るという、あたりまえの奇跡",
+"財布の軽い帰り道／夕焼けは、代金を取らない",
+"言い過ぎた一言のあと／長く残る、自分の耳",
+"天秤の揺れが止まる／待てば、重さは定まる",
+"今朝も開いた二つの目／頼んだ覚えのない、贈りもの",
+"氷は溶けて水を思い出す／固い心も、春を持つ",
+"昼寝のあとの、知らない時刻／しばらくは、知らないままで",
+"謝るまえに、湯を沸かす／湯気が、あいだに立ってくれる",
+"冬田に鷺の一本足／揺れぬ姿の、静けさ",
+"隣の人の「寒いね」に／ひとりの朝が、ほどける",
+"浮き雲に宿を尋ねれば／どこでもよいと、流れゆく",
+"着なれた寝巻のやわらかさ／ほどけた結び目のような夜",
+"嫌いと好きの間にある／長い長い、灰色の縁側",
+"苔は百年かけて広がる／争わぬものの、深い緑",
+"泣き虫だった子の背丈／育つ力は、どこから来たか",
+"月夜の道の白さは／歩けば土の、いつもの道",
+"枯れ葉を踏む、乾いた音／失ったものにも、響きがある",
+"客の帰ったあとの座布団／ぬくもりが、まだ話している",
+"飛行機雲がほどけていく／長い線も、空に許される",
+"足の裏が地を押して立つ／重い体を、黙って運ぶ",
+"噴水の形は水の通り道／水は一滴も、留まらない",
+"郵便受けが空の日は／便りのないことを、受けとる",
+"人の失敗を笑わない口／その静けさが、戸を開ける",
+"朝露の重みに草が垂れ／折れずに、また起きる",
+"夜勤の窓のまだ明るい灯／眠れる町の、支え手",
+"持っていたと思うものは／預かりものの、長い午後",
+"米をとぐ水が、白くにごる／明日の朝が、もう用意されている",
+"急ぐ人に道をあける／風が、ふたりの間を抜ける",
+"凪いだ海の、鈍い銀色／深いところは、揺れを知らない",
+"膳の前で合わせる掌／いのちの順番の、静かな礼",
+"昨日の怒りの置き場所を／朝の光は、探せない",
+"坂の途中で、ひと休み／てっぺんでなくても、風は吹く",
+"身内の欠点を笑える／笑える間は、家は温い",
+"ためいきの白く上る道／重い分だけ、空が引き受ける",
+"叱ってくれた声の記憶／今ならわかる、息の震え",
+"花の色は光の仕業／闇の中では、みな眠る色",
+"夜更けの冷蔵庫の唸り／眠る家を、守る低い声",
+"弟の分を残した菓子／紙に小さく、あとでね",
+"霧が町をやわらかくする／角という角が、眠っている",
+"先を歩いた人の踏み跡／雪道は、ひとりで出来ていない",
+"花びらは水に浮かんで流れ／散ることが、旅になる",
+"写らなかった夕日のことを／目のほうが、よく覚えている",
+"意見の違う二人の茶碗／並べて洗えば、同じ泡",
+"今日の心のざわめきも／夜の海の、ひと波",
+"重い鞄を支えた肩／ねぎらう言葉を、湯に溶かす",
+"梢の鳥の飛んだあと／枝だけが、しばらく歌う",
+"手帳の空いた白いところ／息は、そこを通っていく",
+"人の荷の端を持つ／半分にならずとも、軽くなる",
+"大きな失敗の翌朝も／鳥は同じ枝で、喉を鳴らす",
+"燕が今年も軒に来る／覚えていてくれた、家",
+"川の水は二度と同じでなく／橋の名だけが、変わらない",
+"しおれた葱を水に挿す／また伸びる青の、たくましさ",
+"言葉の棘を抜いてから／差し出す、朝の一杯",
+"戦のない町の豆腐の音／ありふれた夕べの、尊さ",
+"母の字の残る梅の瓶／味は、年をとらない",
+"露の玉に映る大空／小さな丸に、果てがない",
+"夜風を入れて、灯りを落とす／涼しさは、誰のものでもない",
+"黙って座る縁側のふたり／沈黙にも、座布団がある",
+"深呼吸の吐くほうを長く／肩の荷が、床へ下りる",
+"耳が拾う鳥の初音／春は、音から訪ねてくる",
+"終わりの札の出た絵本／閉じれば、また初めから",
+"人の旅の写真を閉じて／自分の窓の、青を見る",
+"言い分は半分で止める／残り半分の、相手の椅子",
+"雲の影が田を渡る／暗くなっても、すぐ過ぎる",
+"貰った種が芽を出す／顔を知らぬ畑の、挨拶",
+"綿毛の飛び立つ一息で／花は、千の野原になる",
+"箸が二本、そろって手に届く／それだけで食卓は、始まっている",
+"先に名乗る小さな勇気／見知らぬ顔が、人になる",
+"寄せては返す波の繰り言／同じ事なら、怖くない",
+"米粒のひとつひとつに／知らない人の夏の汗",
+"沈む陽を引き留める手は／ただ赤く、染まるだけ",
+"窓の曇りを指でふくと／見慣れた町が、あたらしい",
+"子の言い分を最後まで聞く／煮物は、そのあいだに染みる",
+"焚き火の爆ぜる小さな音／闇は、輪の外で待っている",
+"耐えた日の自分の背を／今夜は、自分がさする",
+"年輪の中心の小さな点／大木の、はじめの全部",
+"爪を切る音の、ぱちん／こんな静けさも、持っていた",
+"沈んだ友に何も聞かず／うどんを二つ、頼む",
+"台風の目の静かな青／渦の中にも、空がある",
+"雪かきの跡の一本道／誰かの腰の、痛みの形",
+"大樹も一粒の種の夢／種も大樹の、忘れもの",
+"冷蔵庫の奥の、半分の大根／煮えるころには、ごちそうの顔",
+"返事を急がない手紙／言葉が熟れるのを、待つあいだ",
+"薄氷の下の鯉の影／じっとすることも、生きる技",
+"昔着た産着の小ささ／ここから始めて、ここまで来た",
+"月の光を掬う柄杓／こぼれても、月は減らない",
+"豆の煮える匂いが廊下を来る／迎えはいつも、こんなふうに",
+"互いに背を流す湯屋／言えぬことも、湯に溶ける",
+"迷子の風が、障子を鳴らす／それきりで、行ってしまう",
+"凍える朝の車の霜を／知らぬ間に、落としてある",
+"灯を消せば部屋は広がり／壁も夜の、一部になる",
+"安い湯のみの、青い線／毎朝会えば、宝になる",
+"道端の石に腰をおろす／世界は、座る場所をくれる",
+"うまく言えない感謝は／皿を下げる手に宿る",
+"公園の砂場に忘れた匙／明日も来られる町",
+"雨に濡れた郵便配達の背／葉書は乾いて、手に届く",
+"水面の月を魚が割る／割れてもすぐに、丸くなる",
+"遠い山が今日は見える／得をしたのは、目だけではない",
+"分けた饅頭の大きいほうを／黙って向こうへ、押しやる手",
+"子守唄のとぎれた所で／眠りは、もう迎えに来ている",
+"洗った皿がきゅっと鳴る／一日の恵みの、返事",
+"鏡は何もためこまない／去った顔を、追わない",
+"上着のポケットの、古い小銭／忘れた自分からの、贈りもの",
+"間違いを直さずに聞く／話の川は、そのまま流れる",
+"田んぼに映る逆さの空／水が静まれば、戻る青",
+"便りのない友の無事を／風の便りに、受けとる朝",
+"花火の闇に残る形／目の裏で、しばらく咲く",
+"足の裏で感じる板の間／立っていられる、それだけの朝",
+"譲れないものを抱いたまま／肩は並べて、歩ける",
+"失敗の日も星は定刻／空は、点数をつけない",
+"落ち葉が土になる仕事／来年の花の、蔭の台所",
+"霜の花は陽に消える／咲いたことを、誰が疑う",
+"できたことは、洗濯ひとつ／乾いた袖が、ちゃんと褒めている",
+"傘を傾けて、すれ違う／濡れた肩の分だけ、道が通る",
+"蜘蛛の巣に朝の雫／壊れやすいまま、光っている",
+"茶畑の丸い刈り込み／喉を潤す、緑の波",
+"彫りかけの木の中の鳥／削るほど、空が鳥になる",
+"よく噛んだ飯の、あとの甘み／急いでいた舌には、なかった味",
+"頭を下げた首の後ろに／午後の日が、やさしい",
+"母屋の灯が一つ残る／帰る者を、疑わぬ灯り",
+"叶わなかった願いの先で／出会えた顔の、いくつか",
+"鐘の音はどこへ帰るか／余韻の端の、無音の庭",
+"引き出しの底の、短い鉛筆／書けるうちは、まだ長い",
+"荒い言葉の奥にある／疲れた顔を、見落とさぬ目",
+"答えの出ない問いを抱き／抱いたまま、よく眠る",
+"歯の一本一本の働き／噛める今日を、噛みしめる",
+"霧の中の山は消えて／消えたまま、そこにある",
+"虫の声を数えはじめて／途中でやめても、よい秋",
+"あなたの皿に先に盛る／減るものは何もない",
+"老木の洞に苔が寝る／傷の場所にも、住むものがある",
+"傘に入れてくれた人の／濡れていた、反対の肩",
+"波紋の輪の消えた池に／石の重さは、底の闇",
+"書き損じの裏に描く丸／むだと呼ぶには、楽しすぎた",
+"意地を張った背中ふたつ／月が、あいだに座っている",
+"遠雷が、遠いまま過ぎる／来ない嵐の、ありがたさ",
+"借りた恩の利息は／次の誰かへの、親切で",
+"星の光は古い手紙／差出人は、もういないかも",
+"空っぽの弁当箱の軽さ／ぜんぶ力に、なったあと",
+"町内の提灯が連なる／ひとつでは、道は照らせない",
+"不安の名前をひとつ呼ぶと／大きさが、手のひらほど",
+"苦かった年の暦を閉じる／越えてきた足に、手を当てる",
+"影は踏まれても痛まず／日が傾けば、長く遊ぶ",
+"机の傷を、なぞる指／消さないでいい一日があった",
+"ひとつの傘に肩ふたつ／半分ずつ濡れて、半分ずつ温い",
+"井戸の底の丸い空／深いほど、静かな青",
+"道を掃いた跡の筋目／誰かの早起きを、踏んで行く",
+"糸の切れた凧の青さ／どこへも、行ける場所",
+"願いごとが思いつかない夜／それは、満ちている夜の別の顔",
+"手紙の最後の追伸に／いちばん言いたいことがある",
+"炭の灰にうずめた熾火／静かなまま、朝まで温い",
+"読まれなかった本も棚で／いつかの夜を、待っていた",
+"笛は中が空だから歌う／満ちた竹は、黙っている",
+"持ち歩かない夜の散歩／両手が、星のほうを向く",
+"黙って頷くだけの相談／答えは、本人の胸で芽を出す",
+"昼の町に、ピアノの練習の音／つかえる所まで、のどか",
+"もらった言葉を温めて／冬の夜の、懐炉にする",
+"勝った負けたの夕暮れも／土の上の、相撲の跡",
+"誰の目にも留まらぬ仕事／床の艶が、覚えている",
+"自分の正しさを畳んで／相手の話の、椅子にする",
+"鉄瓶の湯のたぎる低音／沈黙を、あたたかく埋める",
+"くしゃみに飛んでくる膝掛け／見ていないようで、見ていた人",
+"雁の列が空に字を書き／読み終える前に、消える",
+"土鍋の底の、おこげの音／終わりにも、ごほうびがある",
+"向かいの椅子を、少し引いておく／言葉より先に、座れる場所",
+"布団の中で聞く雨戸の風／外が荒れるほど、内は深い",
+"歩けた距離を地図でなぞる／この足の、小さな偉業",
+"茶室の床の一輪と虚ろ／花を立てるのは、まわりの空",
+"花屋の前を通りすぎる／香りだけ、連れて帰る",
+"子の描いた家族の絵／皆の口が、笑っている",
+"心配の雲の裏側でも／太陽は、席を立たない",
+"自分で自分を起こした朝／その力にも、そっと一礼",
+"吐いた白い息が消える／消えた先で、空になる",
+"使いきった糸巻きの芯／空になるまで、役に立った",
+"待ち合わせに早く着く／待つ時間も、相手への贈りもの",
+"豆を選る指の単調さ／考えは、自然と眠る",
+"今日もバスは角を曲がる／あたりまえを運ぶ、大きな体",
+"虹は手で触れられぬまま／見た者の胸に、橋を架ける",
+"出がらしの茶の、うすい緑／薄いものにも、香りの余韻",
+"言い返さなかった夜の舌に／苦みはいつか、うすらいでいく",
+"林の奥の湧き水／誰が見ずとも、澄んでいる",
+"電話の向こうの「食べた？」／世界一短い、祈り",
+"空の青は掴めぬ青／近づくほど、透きとおる",
+"味噌が溶けていく椀のなか／今日の形は、これでよかった",
+"席を詰めれば、もう一人／狭さは、近さの別名",
+"夜の病院の廊下の灯／誰かが起きて、見ていてくれる",
+"道具箱の父の鉋／削り屑の香りが、遺言",
+"掬った水に手の色／水そのものは、色を持たぬ",
+"雨で出かけそびれた午後／畳の匂いが、帰ってくる",
+"日記に書くことのない日／無事という字が、似合う日",
+"遠い人の名を湯気に呼ぶ／返事はなくても、湯はあたたかい",
+"明かりの消えた校庭に／昼の歓声が、眠っている",
+"バトンのような古い味／渡された舌が、次へ渡す",
+"蝋燭の炎は一瞬ごと別／それでも、同じ灯と呼ぶ",
+"古い毛布の、毛玉のあいだ／去年の冬が、まだあたたかい",
+"見送りの手は長く振る／角を曲がるまでが、挨拶",
+"日向の犬の長い欠伸／急用は、どこにもない",
+"井戸を掘った遠い誰か／名は消えて、水は残る",
+"雨は川に、川は雲に／別れは、巡りの途中",
+"少ない洗い物が、すぐ乾く／暮らしの軽さは、音が小さい",
+"怒りは湯呑みに移して／冷めるまで、眺めている",
+"どうなっても、夜は明ける／その約束の上に、枕を置く",
+"今日の不調も体の便り／休めと知らせる、忠義もの",
+"掃いた砂の庭の紋／崩れると知って、丁寧に引く",
+"枕もとの水が一杯／目覚めの心配は、ここまで",
+"頼まれぬ雪を掻く音／朝いちばんの、挨拶",
+"雨垂れの穿った小さな窪／同じ音が、百年続いた軒",
+"今日の息を数えはしない／数えきれぬほど、与えられた",
+"蝉の殻の透ける茶色／抜けた主は、声になった",
+"布団の重みが、胸にちょうどよい／夜はそれ以上、何もくれなくていい",
+"ぶつかった角も年を経て／撫でれば丸い、柱の傷",
+"どうにもならぬ日の終わり／どうにもならぬまま、星が出る",
+"台所の窓の月桂樹／香りを分けて、また伸びる",
+"握った砂が指を抜ける／ひらいた掌に、風が残る",
+"冷ます息で、粥がゆれる／弱った日の、最上の皿",
+"祖母の歩幅に合わせると／道端の花が、増えていく",
+"丘の上の一本松／立っているだけで、道しるべ",
+"夏の麦茶を冷やす母／減るたびに、黙って足されていた",
+"シャボン玉の虹の膜／割れる時まで、世界を映す",
+"部屋の隅の、陽だまりの四角／その広さで、猫なら王さま",
+"人混みで手を離さない／言葉のいらない、約束",
+"根の深い木は風を受け／葉だけを、自由に騒がせる",
+"風呂を沸かした人の名を／湯の温度が、告げている",
+"人の波の駅の夕べ／誰もが一滴、誰もが海",
+"洗面器に月を汲む／持てないものほど、よく光る",
+"戸を静かに閉める指／眠る人への、長い手紙",
+"遠い祭りの笛の切れはし／離れていても、楽しさは届く",
+"夜を照らす街灯の列／球を替える人の、梯子の昼",
+"竹の節と節の暗がり／空ろが、しなやかさの元",
+"窓際の小さなサボテン／少しの水で、機嫌がいい",
+"離れて暮らす家の時計／同じ時刻に、灯をともす",
+"川は石を避けて進み／怒らずに、海へ着く",
+"咲いた梅に足を止める／寒さを越えた、先の礼",
+"踊りの輪の中の汗／踊り手も踊りも、夜に溶け",
+"朝刊を待つ縁側の膝／ゆっくり来るものは、うれしい",
+"仲直りのきっかけは／どうでもいい、空の話",
+"終バスの揺れに目を閉じる／運ばれるという、安らぎ",
+"何もできぬ日の寝床も／黙って背中を、受けてくれる",
+"自分という器の中も／空いたところから、音が鳴る",
+"湯豆腐の、ゆれる角／やわらかいもので、夜は足りる",
+"違う意見に栞をはさむ／読み終えるまで、閉じない",
+"眠れぬなら眠れぬで／窓の白むのを、友にする",
+"ひとつ歳をとれた朝／贈り主は、昨日までの皆",
+"雲の切れ間の光の柱／柱に見えて、何もない",
+"冬の蛇口の、ぬるくなる一瞬／待った指にだけ、届くもの",
+"違う祈りの手のかたち／合わせる温度は、同じ",
+"長雨の軒の雫を数え／数がわからなくなる幸せ",
+"無事に着いたの一言／心配した時間が、花になる",
+"一碗の茶を飲みほせば／碗の底に、空が丸い",
+"手ぶくろの片方が戻る／そろうだけで、冬が丸い",
+"村の道の雪かきは／他人の朝のための汗",
+"咳がおさまり、朝が来る／通り過ぎるものの名は、夜",
+"病み上がりの林檎のすりおろし／茶色くなる前に、匙が来る",
+"雪の結晶の二つとない形／掌で、すぐ水になる",
+"自転車の錆の、赤茶色／雨の日も、共に走った色",
+"家族の寝息がそろう夜／違う夢の、同じ屋根",
+"何も起きなかった一週間／それは、大きな出来事",
+"昔の傷あとの白い線／治してくれた体の、署名",
+"波は海のかりの姿／崩れて、どこへも行かない",
+"塩むすびの、まるい角／手のかたちが、味になる",
+"違う歌を口ずさむ台所／拍子だけが、なぜか合う",
+"潮が引いた浜の紋様／乱れのあとに、整う砂",
+"お下がりの服の袖口／先に着た人の、夏の匂い",
+"香の煙がほどけて薄れ／部屋ぜんぶに、なっている",
+"鍵がいつもの皿に鳴る／帰る場所の、小さな返事",
+"病む友に短い便り／長くないのが、思いやり",
+"風向きの変わる夕方／悩みの向きも、少し変わる",
+"泣いて食べた夜の丼／涙ごと、受けとめた器",
+"雨粒の中の逆さの町／落ちれば、町ごと土へ",
+"靴下の穴を、針がふさぐ／まだ歩けるものの、うれしさ",
+"声の大きい人の隣で／小さな声を、拾う耳",
+"雪の夜の、音のなさ／耳の奥まで、やすらいでいく",
+"今日を終えられる幸い／瞼が下りる、当たり前の恵み",
+"海に注いだ一杯の水／もうどれとも言えず、海",
+"欠けた茶碗に、よそう白飯／湯気は欠けを知らない",
+"傷つけた記憶は消えず／消えぬから、手がやさしくなる",
+"畳に大の字の午睡／天井の木目が、ゆっくり流れる",
+"喧嘩相手がいた幸い／角を磨く、砥石のような",
+"からりと晴れた心の底／もとから、傷はない青",
+"椅子ひとつに、午後ひとつ／余るものは、何もない"
 ];
-
-function getOracleCardOfDay() {
-  const today = new Date();
-  const key = `oracle_${today.getFullYear()}_${today.getMonth()}_${today.getDate()}`;
-  let idx = localStorage.getItem(key);
-  if (idx === null) {
-    idx = Math.floor(Math.random() * ORACLE_CARDS.length);
-    localStorage.setItem(key, idx);
-  }
-  return ORACLE_CARDS[parseInt(idx)];
+// 七十二候：立春の初候から順（太陽黄経315度から5度ごと）
+var KO72=[
+"東風解凍|春の風が、氷をとかすころ",
+"黄鶯睍睆|里で、うぐいすが鳴きはじめるころ",
+"魚上氷|割れた氷の間から、魚が跳ねるころ",
+"土脉潤起|雨で、土がしっとりうるおうころ",
+"霞始靆|遠くに、霞がたなびきはじめるころ",
+"草木萌動|草や木が、芽を出しはじめるころ",
+"蟄虫啓戸|土の中の虫が、外へ出てくるころ",
+"桃始笑|桃の花が、咲きはじめるころ",
+"菜虫化蝶|青虫が、蝶になるころ",
+"雀始巣|雀が、巣を作りはじめるころ",
+"桜始開|桜の花が、咲きはじめるころ",
+"雷乃発声|遠くで、雷が鳴りはじめるころ",
+"玄鳥至|南から、つばめがやってくるころ",
+"鴻雁北|雁が、北へ帰っていくころ",
+"虹始見|雨のあとに、虹が出はじめるころ",
+"葭始生|水辺に、葦が芽を出すころ",
+"霜止出苗|霜がやみ、稲の苗が育つころ",
+"牡丹華|牡丹の花が、ひらくころ",
+"蛙始鳴|蛙が、鳴きはじめるころ",
+"蚯蚓出|みみずが、地上に出てくるころ",
+"竹笋生|たけのこが、顔を出すころ",
+"蚕起食桑|蚕が、桑の葉をたくさん食べるころ",
+"紅花栄|紅花が、一面に咲くころ",
+"麦秋至|麦が、実って色づくころ",
+"蟷螂生|かまきりが、生まれるころ",
+"腐草為螢|草むらに、蛍が光りはじめるころ",
+"梅子黄|梅の実が、黄色く熟すころ",
+"乃東枯|夏枯草が、枯れていくころ",
+"菖蒲華|あやめの花が、咲くころ",
+"半夏生|半夏が生え、田植えを終えるころ",
+"温風至|熱を帯びた風が、吹きはじめるころ",
+"蓮始開|蓮の花が、ひらきはじめるころ",
+"鷹乃学習|鷹の子が、飛ぶことを覚えるころ",
+"桐始結花|桐が、実を結びはじめるころ",
+"土潤溽暑|土が湿り、蒸し暑くなるころ",
+"大雨時行|ときどき、大雨が降るころ",
+"涼風至|涼しい風が、立ちはじめるころ",
+"寒蝉鳴|ひぐらしが、鳴くころ",
+"蒙霧升降|深い霧が、立ちこめるころ",
+"綿柎開|綿の実の、がくがひらくころ",
+"天地始粛|暑さが、ようやくおさまるころ",
+"禾乃登|稲が、実るころ",
+"草露白|草の露が、白く光るころ",
+"鶺鴒鳴|せきれいが、鳴きはじめるころ",
+"玄鳥去|つばめが、南へ帰るころ",
+"雷乃収声|雷が、鳴らなくなるころ",
+"蟄虫坏戸|虫が、土にこもりはじめるころ",
+"水始涸|田んぼの水を、抜くころ",
+"鴻雁来|雁が、北から渡ってくるころ",
+"菊花開|菊の花が、ひらくころ",
+"蟋蟀在戸|こおろぎが、戸口で鳴くころ",
+"霜始降|霜が、降りはじめるころ",
+"霎時施|小雨が、ときおり降るころ",
+"楓蔦黄|もみじや蔦が、色づくころ",
+"山茶始開|山茶花が、咲きはじめるころ",
+"地始凍|大地が、凍りはじめるころ",
+"金盞香|水仙の花が、香るころ",
+"虹蔵不見|虹を、見かけなくなるころ",
+"朔風払葉|北風が、木の葉を払うころ",
+"橘始黄|橘の実が、黄色くなるころ",
+"閉塞成冬|空が閉ざされ、本当の冬になるころ",
+"熊蟄穴|熊が、穴にこもるころ",
+"鱖魚群|鮭が群れて、川をのぼるころ",
+"乃東生|夏枯草が、芽を出すころ",
+"麋角解|大鹿の角が、落ちるころ",
+"雪下出麦|雪の下で、麦が芽を出すころ",
+"芹乃栄|芹が、さかんに育つころ",
+"水泉動|地中で凍った泉が、動きはじめるころ",
+"雉始雊|雉が、鳴きはじめるころ",
+"款冬華|ふきのとうが、顔を出すころ",
+"水沢腹堅|沢の水が、厚く凍るころ",
+"鶏始乳|鶏が、卵を産みはじめるころ"
+];
+function topWordOf(d){
+  var n=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+  return TOP_WORDS[((n%TOP_WORDS.length)+TOP_WORDS.length)%TOP_WORDS.length];
 }
-
-function openOracleModal() {
-  const card = getOracleCardOfDay();
-  document.getElementById('oracleWord').textContent = card.word;
-  document.getElementById('oracleSub').textContent = card.sub;
-  document.getElementById('oracleCardInner').classList.remove('flipped');
-  document.getElementById('oracleHint').style.display = '';
-  document.getElementById('oracleOverlay').classList.add('open');
+// 太陽の黄経（度）。誤差は約0.01度（時刻にして約15分）
+function sunLongitude(ms){
+  var T=(ms/86400000+2440587.5-2451545)/36525,r=Math.PI/180;
+  var L=280.46646+36000.76983*T+0.0003032*T*T;
+  var M=(357.52911+35999.05029*T-0.0001537*T*T)*r;
+  var C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M)+(0.019993-0.000101*T)*Math.sin(2*M)+0.000289*Math.sin(3*M);
+  var v=L+C-0.00569-0.00478*Math.sin((125.04-1934.136*T)*r);
+  return ((v%360)+360)%360;
 }
-
-function flipOracleCard() {
-  const inner = document.getElementById('oracleCardInner');
-  if (!inner.classList.contains('flipped')) {
-    inner.classList.add('flipped');
-    document.getElementById('oracleHint').style.display = 'none';
-  }
+// その日（日本時間）の終わりの黄経で決める＝切り替わりの瞬間がある日から新しい候
+function koIndexOf(d){
+  var end=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),14,59,59);
+  return Math.floor(((sunLongitude(end)-315+360)%360)/5);
 }
-
-function closeOracleModal() {
-  document.getElementById('oracleOverlay').classList.remove('open');
+function renderTopWord(){
+  var i=koIndexOf(topDate),p=KO72[i].split('|');
+  document.getElementById('koIcon').textContent=['🌱','🌿','🍁','❄️'][Math.floor(i/18)];
+  document.getElementById('koName').textContent=p[0];
+  document.getElementById('koText').textContent=p[1];
+  // 先の日の言葉は見せない
+  var future=schFmtDate(topDate)>TODAY_STR;
+  var box=document.getElementById('topWordBox');
+  box.style.display=future?'none':'';
+  if(future)return;
+  var w=topWordOf(topDate).split('／');
+  document.getElementById('topWord1').textContent=w[0];
+  document.getElementById('topWord2').textContent=w[1];
 }
-
-function oracleCloseIfBg(e) {
-  if (e.target === document.getElementById('oracleOverlay')) closeOracleModal();
+// その日の最初に今日の Top を出した時だけ、紙を1枚めくる
+function maybeFlipDay(){
+  if(document.visibilityState==='hidden'||document.documentElement.classList.contains('unregistered'))return;
+  if(!document.getElementById('view-top').classList.contains('active')||schFmtDate(topDate)!==TODAY_STR)return;
+  try{
+    if(localStorage.getItem('topFlipDate')===TODAY_STR)return;
+    localStorage.setItem('topFlipDate',TODAY_STR);
+  }catch(e){return;}
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var sheet=document.createElement('div');sheet.className='flip-sheet';
+  var num=document.createElement('b');num.textContent=topDate.getDate();
+  var sub=document.createElement('span');sub.textContent=(topDate.getMonth()+1)+'月・'+DOW[topDate.getDay()]+'曜日';
+  sheet.appendChild(num);sheet.appendChild(sub);
+  var done=function(){if(sheet.parentNode)sheet.parentNode.removeChild(sheet);};
+  sheet.addEventListener('click',done);sheet.addEventListener('animationend',done);
+  document.getElementById('heroBlock').appendChild(sheet);
+  setTimeout(done,2500);
 }
+document.addEventListener('visibilitychange',maybeFlipDay);
+// 前の「占う」が端末に残した値を消す
+try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('oracle_')===0)localStorage.removeItem(k);});}catch(e){}
 
 /* 花火 */
 var fireworksTimer=null;
@@ -1582,6 +2001,8 @@ function updateTopHeader(){
   var isToday=schFmtDate(topDate)===TODAY_STR;
   var hero=document.getElementById('heroDateMain');
   if(hero){var _tdw=topDate.getDay();var _tcol=_tdw===0?'#c94040':_tdw===6?'#1976d2':'';var _tdow='（'+DOW[_tdw]+'）';hero.innerHTML=(topDate.getMonth()+1)+'月'+topDate.getDate()+'日<span class="day">'+(_tcol?'<span style="color:'+_tcol+'">'+_tdow+'</span>':_tdow)+'</span>'+(isToday?'<span class="hdr-today" style="font-size:.72rem;margin-left:4px">今日</span>':'<span class="badge-return" onclick="topGoToday()" style="font-size:.72rem;margin-left:4px;cursor:pointer">今日へ</span>');}
+  renderTopWord();
+  maybeFlipDay();
   renderTopDeeds();
 }
 
